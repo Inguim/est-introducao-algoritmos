@@ -57,7 +57,7 @@ int cinInt() {
     while (true) {
         if (cin >> n) return n;
         cout << "Entrada invalida. Tente novamente" << endl;
-        cin.clear(); // Limpa o estado de erro (failbit)
+        cin.clear(); // Limpa o estado de erro
         cin.ignore(); // Descarta ate a quebra de linha
     }
 }
@@ -301,13 +301,13 @@ void buscarPlaneta(planeta planetas[], int &tam) {
     int index = -1;
 
 	cout << "Informe o modo de busca: " << endl << "1 - ID" << endl << "2 - NOME" << endl;
-	cin >> modo;
+	modo = cinInt();
 
 	switch (modo) {
 		case 1:
 			int id;
 			cout << "Informe o código do planeta: ";
-    		cin >> id;
+    		id = cinInt();
 			index = buscarPeloID(planetas, tam, id);
 			limparTela();
 		break;
@@ -339,7 +339,7 @@ void removerPlaneta(planeta* &planetas, int &tam, int &capacidade) {
 	int id;
 
 	cout << "Informe o ID do planeta: ";
-	cin >> id;
+	id = cinInt();
 
 	ordenarASCID(planetas, tam);
 	int indexPlaneta = buscarPeloID(planetas, tam, id);
@@ -356,7 +356,7 @@ void alterarPlaneta(planeta* &planetas, int &tam){
 	int id, indexPlaneta;
 	
 	cout << "Informe o ID do planeta: ";
-	cin >> id;
+	id = cinInt();
 
 	indexPlaneta = buscarPeloID(planetas, tam , id);
 	
