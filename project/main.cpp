@@ -51,6 +51,28 @@ int gerarIdentificador() {
     return time(NULL);
 }
 
+int cinInt() {
+	int n = 0;
+
+    while (true) {
+        if (cin >> n) return n;
+        cout << "Entrada invalida. Tente novamente" << endl;
+        cin.clear(); // Limpa o estado de erro (failbit)
+        cin.ignore(); // Descarta ate a quebra de linha
+    }
+}
+
+float cinFloat() {
+	float n = 0;
+
+    while (true) {
+        if (cin >> n) return n;
+        cout << "Entrada invalida. Tente novamente" << endl;
+        cin.clear();
+        cin.ignore();
+    }
+}
+
 void imprimirPlaneta(planeta &planeta) {
     cout << planeta.id << " - " << planeta.nome << endl;
 	cout << "Partido: " << planeta.partido << endl;
@@ -148,10 +170,10 @@ void remover(planeta* &planetas, int &tam, int &capacidade, int index) {
 string informarSetor() {
 	int opcao;
 	cout << "Informe o setor:" << endl << "1 - Setor A" << endl << "2 - Setor B" << endl;
-	cin >> opcao;
+	opcao = cinInt();
 	while (opcao != 1 and opcao != 2){
 		cout << "Opção inválida! Informe novamente (1 ou 2): ";
-		cin >> opcao;
+		opcao = cinInt();
 	}
 	if (opcao == 1) {
 		return "Setor A";
@@ -162,10 +184,10 @@ string informarSetor() {
 string informarPartido() {
 	int opcao;
 	cout << "Selecione o partido:" << endl << "1 - República" << endl << "2 - Separatista" << endl;
-	cin >> opcao;
+	opcao = cinInt();
 	while (opcao != 1 and opcao != 2){
 		cout << "Opção inválida! Informe novamente (1 ou 2): ";
-		cin >> opcao;
+		opcao = cinInt();
 	}
 	if (opcao == 1) {
 		return "República";
@@ -259,7 +281,8 @@ void adicionarPlaneta(planeta planetas[], int &tam, int &capacidade){
 	
 	cout << "Informe a localização dentro do setor (x:y)" << endl;
 	cout << "Apenas número inteiros e separe por espaços" << endl;
-	cin >> planeta.localizacao.x >> planeta.localizacao.y;
+	planeta.localizacao.x = cinFloat();
+	planeta.localizacao.y = cinFloat();
 
     salvarPlaneta(planeta);
 
@@ -406,7 +429,7 @@ int main(){
 	while (operando) {
 		mostrarOpcoes();
 		
-		cin >> operacao;
+		operacao = cinInt();
 		
 		limparTela(false);
 		switch (operacao) {
