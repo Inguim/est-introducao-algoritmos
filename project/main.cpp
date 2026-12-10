@@ -95,6 +95,22 @@ void ordenarASCID(planeta planetas[], int tam){
 	}
 }
 
+// Ordena com Selection Sort
+void ordenarASCNOME(planeta planetas[], int tam){
+	int menor;
+	planeta aux;
+
+	for (int i = 0; i < tam - 1; i++) {
+		menor = i;
+		for (int j = i + 1; j < tam; j++) {
+			if (planetas[j].nome < planetas[menor].nome) menor = j;
+		}
+		aux = planetas[i];
+		planetas[i] = planetas[menor];
+		planetas[menor] = aux;
+	}
+}
+
 // Busca Binária ID
 int buscarPeloID(planeta planetas[], int tam, int id) {
     int indexPlaneta = -1;
@@ -308,6 +324,7 @@ void buscarPlaneta(planeta planetas[], int &tam) {
 			int id;
 			cout << "Informe o código do planeta: ";
     		id = cinInt();
+			ordenarASCID(planetas, tam);
 			index = buscarPeloID(planetas, tam, id);
 			limparTela();
 		break;
@@ -316,6 +333,7 @@ void buscarPlaneta(planeta planetas[], int &tam) {
 			string nome;
 			cout << "Informe o nome do planeta: ";
     		cin >> nome;
+			ordenarASCNOME(planetas, tam);
 			index = buscarPeloNome(planetas, tam, nome);
 			limparTela();
 		}
