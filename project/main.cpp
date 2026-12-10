@@ -332,7 +332,8 @@ void buscarPlaneta(planeta planetas[], int &tam) {
 		case 2: {
 			string nome;
 			cout << "Informe o nome do planeta: ";
-    		cin >> nome;
+			cin.ignore();
+			getline(cin, nome);
 			ordenarASCNOME(planetas, tam);
 			index = buscarPeloNome(planetas, tam, nome);
 			limparTela();
