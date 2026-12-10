@@ -111,46 +111,23 @@ void ordenarASCNOME(planeta planetas[], int tam){
 	}
 }
 
-// Busca Binária ID
-int buscarPeloID(planeta planetas[], int tam, int id) {
-    int indexPlaneta = -1;
-    int inicio = 0, fim = tam - 1;
-    int meio;
-
-    while (inicio <= fim) {
-        meio = (inicio + fim) / 2;
-        if (id == planetas[meio].id) {
-            indexPlaneta = meio;
-            inicio = fim + 1;
-        } else {
-            if (id > planetas[meio].id) inicio = meio + 1;
-            else fim = meio - 1;
-        }
-    }
-    
-    return indexPlaneta;
+// Busca Binária Recursiva pelo ID
+int buscarPeloID(planeta planetas[], int inicio, int fim, int id) {
+	if (inicio > fim) return -1;
+	int meio = (inicio + fim) / 2;
+	if (planetas[meio].id == id) return meio;
+	if (id > planetas[meio].id) return buscarPeloID(planetas, meio + 1, fim, id);
+	return buscarPeloID(planetas, inicio, meio - 1, id); 
 }
 
-// Busca Binária Nome
-int buscarPeloNome(planeta planetas[], int tam, string nome) {
-    int indexPlaneta = -1;
-    int inicio = 0, fim = tam - 1;
-    int meio;
-	bool contemONome = false;
-
-    while (inicio <= fim) {
-        meio = (inicio + fim) / 2;
-		contemONome = planetas[meio].nome.find(nome) != string::npos; // constante para indicar fim da string
-        if (nome == planetas[meio].nome or contemONome) {
-            indexPlaneta = meio;
-            inicio = fim + 1;
-        } else {
-            if (nome > planetas[meio].nome) inicio = meio + 1;
-            else fim = meio - 1;
-        }
-    }
-    
-    return indexPlaneta;
+// Busca Binária Recursiva pelo NOME
+int buscarPeloNOME(planeta planetas[], int inicio, int fim, string nome) {
+	if (inicio > fim) return -1;
+	int meio = (inicio + fim) / 2;
+	bool contemONome = planetas[meio].nome.find(nome) != string::npos; // constante para indicar fim da string
+	if (planetas[meio].nome == nome or contemONome) return meio;
+	if (nome > planetas[meio].nome) return buscarPeloNOME(planetas, meio + 1, fim, nome);
+	return buscarPeloNOME(planetas, inicio, meio - 1, nome); 
 }
 
 // aumenta o tamanho do vetor (alocação dinâmica)
@@ -325,7 +302,7 @@ void buscarPlaneta(planeta planetas[], int &tam) {
 			cout << "Informe o código do planeta: ";
     		id = cinInt();
 			ordenarASCID(planetas, tam);
-			index = buscarPeloID(planetas, tam, id);
+			index = buscarPeloID(planetas, 0, tam, id);
 			limparTela();
 		break;
 
@@ -335,7 +312,7 @@ void buscarPlaneta(planeta planetas[], int &tam) {
 			cin.ignore();
 			getline(cin, nome);
 			ordenarASCNOME(planetas, tam);
-			index = buscarPeloNome(planetas, tam, nome);
+			index = buscarPeloNOME(planetas, 0, tam, nome);
 			limparTela();
 		}
 		break;
@@ -361,7 +338,7 @@ void removerPlaneta(planeta* &planetas, int &tam, int &capacidade) {
 	id = cinInt();
 
 	ordenarASCID(planetas, tam);
-	int indexPlaneta = buscarPeloID(planetas, tam, id);
+	int indexPlaneta = buscarPeloID(planetas, 0, tam, id);
 	
 	limparTela();
 	if (indexPlaneta != -1) {
@@ -377,7 +354,7 @@ void alterarPlaneta(planeta* &planetas, int &tam){
 	cout << "Informe o ID do planeta: ";
 	id = cinInt();
 
-	indexPlaneta = buscarPeloID(planetas, tam , id);
+	indexPlaneta = buscarPeloID(planetas, 0, tam, id);
 	
 	limparTela();
 	if (indexPlaneta != -1) {
