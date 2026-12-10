@@ -269,7 +269,7 @@ void finalizar(planeta* &planetas, int &tam) {
 // Funções de escopo
 // ====================================
 
-void adicionarPlaneta(planeta planetas[], int &tam, int &capacidade){
+void adicionarPlaneta(planeta* &planetas, int &tam, int &capacidade){
 	planeta planeta;
 	
 	cout << "Informe o nome do Planeta: ";
